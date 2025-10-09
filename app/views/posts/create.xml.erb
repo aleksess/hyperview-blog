@@ -1,0 +1,33 @@
+<form id="myForm" scroll="true" xmlns="https://hyperview.org/hyperview">
+        <view style="form-group">
+          <text style="label">Post Title</text>
+          <text-field
+            name="post[title]"
+            placeholder="Enter post title"
+            placeholderTextColor="#8D9494"
+            style="input"
+          />
+
+          <text style="label" marginTop="16">Description</text>
+          <text-field
+            name="post[description]"
+            placeholder="Enter post description"
+            placeholderTextColor="#8D9494"
+            style="input"
+          />
+          <text-field
+            name="authenticity_token"
+            style="input"
+            hide="true"
+            value="<%= form_authenticity_token %>"
+          />
+        </view>
+        
+        <text
+          id="submit"
+         style="text-button--primary"
+        >
+          Post was successfully created.
+        </text>
+        <behavior href="<%= post_path(@post, :xml) %>" trigger="load" />
+      </form>

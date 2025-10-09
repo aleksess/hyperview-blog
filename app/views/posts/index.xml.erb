@@ -1,0 +1,23 @@
+<screen>
+  <%= render "hxml/styles" %>
+  <body style="Body">
+    <header style="Header">
+        <text action="push" style="text-button--primary" href="/posts/new.xml">Create Post</text>
+    </header>
+    <behavior trigger="refresh" action="reload" href="/posts.xml"/>
+    <view style="Container">
+        <text style="Text--Large" marginBottom="16">Blog Posts</text>
+        <list>
+            <% @posts.each do |post| %>
+                <item action="push" href="<%= post_path(post, :xml) %>" style="post--item">
+                    <text style="post--item--title"><%= post.title %></text>
+                    <% if post.description.present? %>
+                        <text style="post--item--description"><%= post.description %></text>
+                    <% end %>
+                    <text style="Text--Small">Created: <%= post.created_at.strftime("%B %d, %Y") %></text>
+                </item>
+            <% end %>
+        </list>
+    </view>
+  </body>
+</screen>

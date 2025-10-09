@@ -1,0 +1,4 @@
+<view id="<%= dom_id comment %>" style="comment_content">
+  <text style="comment_content--text"><%= comment.content %></text>
+  <text style="comment--date"><%= comment.created_at.strftime("%B %d, %Y at %I:%M %p") %></text>
+</view>

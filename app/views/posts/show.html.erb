@@ -1,0 +1,24 @@
+<p style="color: green"><%= notice %></p>
+
+<div>
+  <%= link_to "Edit this post", edit_post_path(@post) %> |
+  <%= link_to "Back to posts", posts_path %>
+
+  <%= button_to "Destroy this post", @post, method: :delete %>
+</div>
+
+<%= render @post %>
+
+<h3>Comments</h3>
+<% if @post.comments.any? %>
+  <% @post.comments.each do |comment| %>
+    <%= render "comments/comment", comment: comment %>
+  <% end %>
+<% else %>
+  <p>No comments yet.</p>
+<% end %>
+
+<h3>Add a Comment</h3>
+<%= render "comments/form", post: @post, comment: @post.comments.build %>
+
+

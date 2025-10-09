@@ -1,0 +1,52 @@
+<screen>
+  <%= render "hxml/styles" %>
+  <body style="Body" id="body">
+    <header style="Header">
+        <text action="back" style="back-button" href="/posts.xml">← Back to Posts</text>
+    </header>
+    
+    <view style="Container">
+      <text style="post--title"><%= @post.title %></text>
+      <% if @post.description.present? %>
+        <text style="post--content"><%= @post.description %></text>
+      <% end %>
+      <text style="post--metadata">Posted: <%= @post.created_at.strftime("%B %d, %Y at %I:%M %p") %></text>
+    </view>
+
+    <view style="Container">
+      <text style="comments--header">Comments (<%= @post.comments.count %>)</text>
+      <list id="comments_list">
+        <% @post.comments.each do |comment| %>
+          <%= render "comments/comment_list_item", comment: comment %>
+        <% end %>
+      </list>
+    </view>
+
+    <view style="Container">
+      <form id="comments_form" scroll="true">
+        <view style="form-group">
+          <text style="label">Add a Comment</text>
+          <text-field 
+            name="post_comment[content]" 
+            placeholder="Write your comment here..." 
+            placeholderTextColor="#8D9494" 
+            style="input" />
+          <text-field
+            name="authenticity_token"
+            style="input"
+            hide="true"
+            value="<%= form_authenticity_token %>"
+          />
+
+          <text 
+             action="append" 
+             target="comments_list" 
+             style="text-button--primary" 
+             href="<%= post_comments_path(@post, :xml) %>" verb="post">
+            Add Comment
+          </text>
+        </view>
+      </form>
+    </view>
+  </body>
+</screen>

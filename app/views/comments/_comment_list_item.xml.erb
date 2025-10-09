@@ -1,0 +1,6 @@
+<item style="comment" xmlns="https://hyperview.org/hyperview">
+  <view style="comment_content">
+    <%= render "comments/comment", comment: comment %>
+  </view>
+  <text style="comment--date"><%= comment.created_at.strftime("%B %d, %Y at %I:%M %p") %></text>
+</item>
